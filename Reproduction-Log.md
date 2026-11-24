@@ -19,9 +19,8 @@ Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 - **R1, compatibility fix:** the authors' `KitNET/dA.py` uses `numpy.Inf`, which was removed in NumPy 2.0. `run_kitnet.py` sets `np.Inf = np.inf` before import. No change to the math.
 - Next: run on real data (Week 1).
 
-### 2026-11-24: Team environments (L1PsterGram)
-- What: issue #3 environment check (`python --version` and numpy/sklearn/pandas versions, plus `pytest -q`)
+### 2026-11-24: Team environments (GaelA893)
 - Gael: Windows, Python 3.15.2, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1
-- L1PsterGram: Windows 11 (Intel Core Ultra 9 285H, 32 GB RAM), Python 3.12.10, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1; `pytest -q` → 3 passed
-- meggy: pending (waiting for output on #3)
+- L1PsterGram: Windows, Python 3.12.0, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1
+- meggy: Windows, Python 3.12.1, numpy  2.5.5, sklearn 1.9.1, pandas  3.1.1
 - Result: everyone reporting so far is on Python ≥ 3.10 with identical numpy/sklearn/pandas versions.
