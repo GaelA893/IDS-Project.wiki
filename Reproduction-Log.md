@@ -21,7 +21,7 @@ Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 
 ### 2026-11-24: Team environments (GaelA893)
 - Gael: Windows, Python 3.15.2, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1
-- L1PsterGram: Windows, Python 3.12.0, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1
+- L1PsterGram: Windows, Python 3.12.10, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1
 - meggy: Windows, Python 3.12.1, numpy  2.5.5, sklearn 1.9.1, pandas  3.1.1
 - Result: everyone reporting so far is on Python ≥ 3.10 with identical numpy/sklearn/pandas versions.
 
@@ -31,3 +31,9 @@ Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 - Decision: Mirai trains on the first 55,000 packets (FM grace 5,000 + AD grace 50,000, the authors' Kitsune-py example settings for this capture). Test = 66,621 benign + 642,516 attack.
 - SYN DoS (attack starts at 2,682,349) and ARP MitM (attack starts at 1,300,000): first 1,000,000 packets is all benign; kept as in paper §V-A.
 - Limitation: we can't reproduce Table III's 52.0-minute Mirai training time; Mirai trains on far fewer packets than the other attacks.
+### 2026-11-27: KitNET smoke test (L1PsterGram, #5)
+- Kitsune-py commit: 7c8ea51e89268d9a20399dca4bf32d663e638eb4
+- Command: `python src/run_kitnet.py --attack Mirai --limit 200000 --train-packets 55000 --fm-grace 5000 --ad-grace 50000`
+- Result: AUC = 0.9362, EER = 0.1138, time = 55.2 seconds (~3,000 packets/s), 115 features mapped to 21 autoencoders, m = 10. Partial run (first 200k of 764,137 packets), so not comparable to the paper yet.
+- Problems / fixes: the issue's original command (`--limit 50000 --fm-grace 5000 --ad-grace 20000`) exits with "Training split (50000) leaves no test packets", because with no split flag the default trains on min(1M, n) = all 50,000 packets. Even with a split, the first 50k Mirai packets are all benign (attack starts at 121,621), so AUC would be undefined. Used the #12 Mirai split with a 200k limit instead. The NumPy 2 `np.Inf` shim (R1) works; no other fixes needed.
+- Environment: Windows 11, Intel Core Ultra 9 285H, 32 GB RAM, Python 3.12.10, numpy 2.5.5.
