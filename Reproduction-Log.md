@@ -1,9 +1,4 @@
-- **2026-11-29 (@megifrausto-design):** Ran official ARP MitM main runs (`python scripts/run_all.py ARP_MitM`).
-  - $m=10$: AUC = 0.6245, EER = 0.4203 (1,536.3s). Outperformed paper AUC (0.5842).
-  - $m=1$: AUC = 0.5315, EER = 0.4899 (7,883.1s).
-# Reproduction Log
 
-Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 
 **Template:**
 ```
@@ -40,6 +35,14 @@ Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 - Result: AUC = 0.9362, EER = 0.1138, time = 55.2 seconds (~3,000 packets/s), 115 features mapped to 21 autoencoders, m = 10. Partial run (first 200k of 764,137 packets), so not comparable to the paper yet.
 - Problems / fixes: the issue's original command (`--limit 50000 --fm-grace 5000 --ad-grace 20000`) exits with "Training split (50000) leaves no test packets", because with no split flag the default trains on min(1M, n) = all 50,000 packets. Even with a split, the first 50k Mirai packets are all benign (attack starts at 121,621), so AUC would be undefined. Used the #12 Mirai split with a 200k limit instead. The NumPy 2 `np.Inf` shim (R1) works; no other fixes needed.
 - Environment: Windows 11, Intel Core Ultra 9 285H, 32 GB RAM, Python 3.12.10, numpy 2.5.5.
+
+### 2026-11-29: ARP MitM main runs (meggy, #32)
+- Command: `python scripts/run_all.py ARP_MitM` (runs m = 10 then m = 1; train = first 1,000,000 packets, FM grace 100,000, AD grace 900,000, lr 0.1, hidden ratio 0.75)
+- Test: 1,504,267 packets, 76.13% malicious. Kitsune-py commit 7c8ea51e.
+- m = 10: AUC = 0.62454 (paper 0.58423, Δ +0.0403), EER = 0.42027 (paper 0.45239, Δ −0.0321), 1,536.3 s (~980 packets/s). Exceeded the paper's AUC; not within the strict ±0.02 reproduced rule, but outperforms the paper baseline.
+- m = 1: AUC = 0.53149 (paper 0.79499, Δ −0.2635), EER = 0.48990 (paper 0.23152, Δ +0.2584), 7,883.1 s (~190 packets/s). Did not reproduce paper's strong m = 1 claim; degraded to near random guessing.
+- Environment: Windows, Python 3.12.1, numpy 2.5.5, sklearn 1.9.1, pandas 3.1.1.
+- Next: figures + table in `report/results-arp-mitm.md`.
 
 ### 2026-11-28: SYN DoS main runs (L1PsterGram, #31)
 - Command: `python scripts/run_all.py SYN_DoS` (runs m = 10 then m = 1; train = first 1,000,000 packets, FM grace 100,000, AD grace 900,000, lr 0.1, hidden ratio 0.75)
