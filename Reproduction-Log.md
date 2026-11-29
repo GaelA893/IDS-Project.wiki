@@ -37,3 +37,12 @@ Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
 - Result: AUC = 0.9362, EER = 0.1138, time = 55.2 seconds (~3,000 packets/s), 115 features mapped to 21 autoencoders, m = 10. Partial run (first 200k of 764,137 packets), so not comparable to the paper yet.
 - Problems / fixes: the issue's original command (`--limit 50000 --fm-grace 5000 --ad-grace 20000`) exits with "Training split (50000) leaves no test packets", because with no split flag the default trains on min(1M, n) = all 50,000 packets. Even with a split, the first 50k Mirai packets are all benign (attack starts at 121,621), so AUC would be undefined. Used the #12 Mirai split with a 200k limit instead. The NumPy 2 `np.Inf` shim (R1) works; no other fixes needed.
 - Environment: Windows 11, Intel Core Ultra 9 285H, 32 GB RAM, Python 3.12.10, numpy 2.5.5.
+
+### 2026-11-28: SYN DoS main runs (L1PsterGram, #31)
+- Command: `python scripts/run_all.py SYN_DoS` (runs m = 10 then m = 1; train = first 1,000,000 packets, FM grace 100,000, AD grace 900,000, lr 0.1, hidden ratio 0.75)
+- Test: 1,771,276 packets, 0.40% malicious. Kitsune-py commit 7c8ea51e.
+- m = 10: AUC = 0.97301 (paper 0.95024, Δ +0.0228), EER = 0.05358 (paper 0.07735, Δ −0.0238), 674.7 s (~4,100 packets/s). Not reproduced by our ±0.02 rule, but only just, and better than the paper.
+- m = 1: AUC = 0.79766 (paper 0.92289, Δ −0.1252), EER = 0.29031 (paper 0.13557, Δ +0.1547), 3,411.6 s (~520 packets/s). Not reproduced; clearly worse.
+- Observation: in the m = 10 RMSE plot a handful of packets near packet 2.7M score ~1e11 (numerical spike); the attack packets themselves sit just above benign traffic.
+- Environment: Windows 11, Intel Core Ultra 9 285H, 32 GB RAM, Python 3.12.10, numpy 2.5.5.
+- Next: figures + table in `report/results-syn-dos.md`; sensitivity (#14) may explain the m = 1 gap.
