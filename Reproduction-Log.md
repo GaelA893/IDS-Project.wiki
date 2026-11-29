@@ -1,3 +1,6 @@
+- **2026-11-29 (@megifrausto-design):** Ran official ARP MitM main runs (`python scripts/run_all.py ARP_MitM`).
+  - $m=10$: AUC = 0.6245, EER = 0.4203 (1,536.3s). Outperformed paper AUC (0.5842).
+  - $m=1$: AUC = 0.5315, EER = 0.4899 (7,883.1s).
 # Reproduction Log
 
 Dated, append-only. One entry per run, fix or decision. Newest at the bottom.
