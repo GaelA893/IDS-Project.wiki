@@ -1,10 +1,17 @@
 **Kitsune Reproduction**
 - [[Home]]
+
+**Reproduction report**
 - [[Paper-and-Claim]]
-- [[Data-Plan]]
-- [[Team-and-Roles]]
+- [[Method]]
+- [[Results]]
+- [[Sensitivity]]
+- [[Discussion]]
+
+**Working pages**
 - [[Reproduction-Log]]
 - [[Underspecification-Register]]
+- [[Data-Plan]]
+- [[Team-and-Roles]]
 - [[Risk-Register]]
-- [[Results]]
 - [[Meeting-Notes]]
