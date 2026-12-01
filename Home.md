@@ -2,9 +2,9 @@
 
 IDS capstone reproduction study. We rebuild the evaluation of **Kitsune** (Mirsky et al., NDSS 2018), an online unsupervised network intrusion detector, and check whether its AUC and EER in Fig. 9 hold up on three attacks: **Mirai, SYN DoS, ARP MitM**.
 
-**Timeline:** one phase, Thu Nov 20 to **Thu Dec 3, 2026** (presentation day). **Team:** 3 people, each owning one attack from start to finish plus one cross-cutting task.
+**Timeline:** one phase, Thu Nov 20 to the presentation on **Tue Dec 1, 2026**; deliverables due **Thu Dec 3, 2026**. **Team:** 3 people, each owning one attack from start to finish plus one cross-cutting task.
 
-**Result in one line:** none of the six configurations (3 attacks × m = 10 and m = 1) met our ±0.02 rule on both AUC and EER. SYN DoS with m = 10 came closest (AUC 0.973 vs 0.950); the m = 1 runs fell furthest short. See [[Results]].
+**Result in one line:** none of the six configurations (3 attacks × m = 10 and m = 1) met our ±0.02 rule on both AUC and EER. SYN DoS with m = 10 came closest (AUC 0.973 vs 0.950); the m = 1 runs on SYN DoS and ARP MitM fell furthest short. See [[Results]].
 
 **New to the project?** Start with [Getting Started](https://github.com/GaelA893/IDS-Project/blob/main/docs/GETTING_STARTED.md) and [How to Contribute](https://github.com/GaelA893/IDS-Project/blob/main/docs/HOW_TO_CONTRIBUTE.md), then open your issue on the [Issues tab](https://github.com/GaelA893/IDS-Project/issues).
 
@@ -52,4 +52,4 @@ Read in this order. Each page is copied from the matching file in [`report/`](ht
 | Report: discussion (#16) | ⏳ |
 | Wiki report pages (#45) | ⏳ Discussion page waits for #16 |
 | Live reproduction demo rehearsed (#46) | ✅ rehearsal matched AUC 0.94786 / EER 0.09686 |
-| Slides (#17), presentation Thu Dec 3 | ⏳ |
+| Slides (#17), presentation Tue Dec 1 | ⏳ |
